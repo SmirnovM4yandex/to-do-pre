@@ -1,4 +1,4 @@
-let items =
+const items =
 [
 	"Сделать проектную работу",
 	"Полить цветы",
@@ -49,13 +49,13 @@ function createItem(item)
 
 	editButton.addEventListener("click", () =>
 	{
-		textElement.setAttribute("contenteditable", "true");
+		textElement.setAttribute("contenteditable", true);
 		textElement.focus();
 	});
 
 	textElement.addEventListener("blur", () => 
 	{
-		textElement.setAttribute("contenteditable", "false");
+		textElement.removeAttribute("contenteditable");
 		const items = getTasksFromDOM();
 		saveTasks(items);
 	});
@@ -69,7 +69,7 @@ function getTasksFromDOM()
 	const tasks = [];
 	itemsNamesElements.forEach((element) =>
 	{
-		tasks.push(element,textContent);
+		tasks.push(element.textContent);
 	});
 	return tasks;
 }
@@ -79,8 +79,8 @@ function saveTasks(tasks)
 	localStorage.setItem("tasks", JSON.stringify(tasks));
 }
 
-items = loadTasks();
-items.forEach((item) =>
+const currentItems = loadTasks();
+currentItems.forEach((item) =>
 {
 	const itemElement = createItem(item);
 	listElement.append(itemElement);
@@ -93,8 +93,8 @@ formElement.addEventListener("submit", (evt) =>
 	const newItem = createItem(inputElement.value);
 	listElement.prepend(newItem);
 
-	items = getTasksFromDOM();
-	saveTasks(items);
+	const updatedItems = getTasksFromDOM();
+	saveTasks(updatedItems);
 
 	inputElement.value = "";
 });
